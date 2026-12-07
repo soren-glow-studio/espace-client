@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Espace client | Glow Studio</title>
+<meta name="theme-color" content="#070b16"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Glow Studio">
+<link rel="icon" href="/icone.png"><link rel="apple-touch-icon" href="/icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@200;300;600&display=swap" rel="stylesheet">
+<style>
+:root{--fond:#070b16;--carte:#0f1627;--bord:#1f2a44;--txt:#eef2fc;--doux:#93a0bd;--bleu:#3d6bff;--clair:#7c9eff;--vert:#3ddc91}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--txt);font:16px/1.55 'Inter',system-ui,sans-serif;min-height:100vh;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}.w{max-width:880px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Montserrat',system-ui,sans-serif;line-height:1.2}
+h2{font-size:22px;font-weight:600;margin:28px 0 18px}
+.haut{position:sticky;top:0;z-index:5;background:#070b16e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--bord)}
+.haut .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.marque{display:flex;align-items:center;gap:10px;font:300 13px 'Montserrat',sans-serif;letter-spacing:.32em;white-space:nowrap}
+.marque svg{width:26px;height:23px}
+.onglets{display:flex;gap:4px}
+.onglets a{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;color:var(--doux);font-size:14px;font-weight:600}
+.onglets svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.onglets a.on{color:#fff;background:#3d6bff2b}
+main{padding-bottom:60px}.page{display:none}.page.on{display:block;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.banniere{position:relative;overflow:hidden;margin-top:18px;border-radius:22px;border:1px solid var(--bord);padding:44px 22px 40px;text-align:center;
+background:radial-gradient(90% 85% at 50% 115%,#2f63ff 0,#1233a8 35%,transparent 75%),linear-gradient(#030612,#08112e 60%,#0b1a4d)}
+.banniere .fond{position:absolute;inset:0;width:100%;height:100%}
+.banniere>*:not(.fond){position:relative}
+.banniere .g{width:46px;height:40px}
+.banniere small{display:block;margin:18px 0 8px;font:300 13px 'Montserrat',sans-serif;letter-spacing:.5em;text-indent:.5em;color:#c7d5ff}
+.banniere h1{font-weight:200;font-size:clamp(24px,6.4vw,46px);letter-spacing:.14em;text-indent:.14em;text-transform:uppercase}
+.bonjour{margin:22px 0 14px;color:var(--doux)}
+.bloc{display:block;background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:18px}
+.jauge{border-color:#3d6bff80}
+.jauge span.k{font-size:12px;font-weight:700;color:var(--clair);text-transform:uppercase;letter-spacing:.1em}
+.jauge b{display:block;font:600 20px 'Montserrat',sans-serif;margin:6px 0 14px}
+.barre{height:8px;background:#ffffff14;border-radius:99px;overflow:hidden}.barre i{display:block;height:100%;background:linear-gradient(90deg,var(--bleu),#9db6ff);border-radius:99px}
+.jauge em{display:block;margin-top:9px;font-style:normal;font-size:13px;color:var(--doux)}
+.raccourcis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.raccourcis b{display:block;font-size:15px}.raccourcis span{font-size:13px;color:var(--doux)}
+ol{list-style:none}
+li{position:relative;display:flex;gap:14px;padding-bottom:12px}
+li:not(:last-child)::before{content:'';position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--bord)}
+li.fait::before{background:var(--vert)!important}
+.pt{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bord);background:var(--fond);font-weight:700;font-size:14px;color:var(--doux)}
+.fait .pt{background:var(--vert);border-color:var(--vert);color:#06210f}.cours .pt{border-color:var(--bleu);color:#fff;box-shadow:0 0 0 5px #3d6bff33}
+.et{flex:1}.cours .et{border-color:#3d6bff99}
+.et h3{font-size:16px;font-weight:600;margin-bottom:4px}.et p{color:var(--doux);font-size:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:12px}
+.tags span{padding:3px 10px;border-radius:99px;border:1px solid var(--bord);color:var(--doux)}
+.fait .tags .s{background:#3ddc9122;border-color:transparent;color:var(--vert)}.cours .tags .s{background:#3d6bff30;border-color:transparent;color:#adc2ff}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.carte img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.carte div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}.carte p{color:var(--doux);font-size:14px}
+.btn{display:flex;justify-content:center;align-items:center;margin-top:auto;padding:14px 18px;border-radius:13px;background:var(--bleu);font-weight:600;font-size:15px}
+.btn.l{background:transparent;border:1px solid var(--bord)}.btn.wa{background:#25d366;color:#04210f}
+.vide{border:1px dashed var(--bord);border-radius:18px;padding:30px;text-align:center;color:var(--doux)}
+.vide b{display:block;color:var(--txt);margin-bottom:6px;font:600 17px 'Montserrat',sans-serif}
+.contact>p{color:var(--doux);margin-bottom:16px}.contact .btn{margin-top:10px}
+.visuel{aspect-ratio:16/10;display:grid!important;place-items:center;padding:0!important;flex:none!important;background:radial-gradient(90% 90% at 50% 115%,#2f63ff 0,#1233a8 35%,transparent 75%),linear-gradient(#030612,#0b1a4d)}
+.visuel svg{width:52px;height:45px;opacity:.5}
+.bientot{margin-top:auto;align-self:flex-start;font-size:12px;padding:4px 12px;border-radius:99px;border:1px solid var(--bord);color:var(--doux)}
+@media (max-width:760px){
+.haut{backdrop-filter:none;background:#070b16}.haut .w{justify-content:center}
+.onglets{position:fixed;left:0;right:0;bottom:0;z-index:9;gap:0;justify-content:space-around;background:#0b1122f2;backdrop-filter:blur(14px);border-top:1px solid var(--bord);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.onglets a{flex:1;flex-direction:column;gap:3px;padding:6px 0;font-size:11px;background:none!important}
+.onglets svg{width:23px;height:23px}.onglets a.on{color:var(--clair)}
+main{padding-bottom:110px}}
+#attente{max-width:340px;margin:20vh auto 0;padding:0 18px;text-align:center;color:var(--doux)}#attente .btn{width:100%;margin-top:12px;border:0;font-family:inherit;color:#fff}#attente .wa{color:#04210f}</style></head><body>
+<div id="attente">Chargement de votre espace…</div>
+<div id="appli" hidden>
+<div class="haut"><div class="w"><a class="marque" href="#accueil"><svg class="g" viewBox="156 204 712 616" aria-hidden="true"><path fill="#fff" d="M334 204H690L779 358H423L334 512L423 666H245L156 512ZM512 512H868L690 820H512L601 666Z"/></svg>GLOW STUDIO</a><nav class="onglets"><a href="#accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Accueil</a><a href="#suivi"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>Suivi</a><a href="#livrables"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Livrables</a><a href="#formation"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>Formation</a><a href="#contact"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.4A8 8 0 1121 12z"/></svg>Contact</a></nav></div></div>
+<main class="w">
+<section class="page" id="accueil">
+<div class="banniere"><svg class="fond" viewBox="0 0 880 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff" fill-opacity=".035" stroke="#9db6ff" stroke-opacity=".18" stroke-width="2.5"><path transform="translate(-170 -130) scale(.42)" d="M334 204H690L779 358H423L334 512L423 666H245L156 512ZM512 512H868L690 820H512L601 666Z"/><path transform="translate(1050 430) rotate(180) scale(.42)" d="M334 204H690L779 358H423L334 512L423 666H245L156 512ZM512 512H868L690 820H512L601 666Z"/></g></svg><svg class="g" viewBox="156 204 712 616" aria-hidden="true"><path fill="#fff" d="M334 204H690L779 358H423L334 512L423 666H245L156 512ZM512 512H868L690 820H512L601 666Z"/></svg><small>ESPACE CLIENT</small><h1 id="nom"></h1></div>
+<p class="bonjour" id="bonjour"></p>
+<a class="bloc jauge" href="#suivi"><span class="k">En cours</span><b id="courante"></b><div class="barre"><i id="barre"></i></div><em id="compte"></em></a>
+<div class="raccourcis"><a class="bloc" href="#livrables"><b>Livrables</b><span>Site, charte, publicités</span></a><a class="bloc" href="#formation"><b>Formation</b><span>Vos vidéos explicatives</span></a><a class="bloc" href="#contact"><b>Contact</b><span>WhatsApp ou appel</span></a></div>
+</section>
+<section class="page" id="suivi"><h2>Suivi du projet</h2><ol id="etapes"></ol></section>
+<section class="page" id="livrables"><h2>Livrables</h2><div class="grille" id="liv"></div></section>
+<section class="page" id="formation"><h2>Formation</h2><div id="videos"><div class="vide"><b>Vos vidéos arrivent ici</b>Elles sont en cours de production par l'équipe Glow Studio, pour vous expliquer chaque étape et répondre à vos questions entre deux réunions.</div></div></section>
+<section class="page" id="contact"><h2>Contact</h2><div class="bloc contact"><p>Une question ? Écrivez-nous ou appelez-nous, nous sommes disponibles 7j/7.</p>
+<a class="btn wa" href="https://wa.me/33752087525" target="_blank">WhatsApp</a><a class="btn" href="tel:+33652309892">Appeler</a><a class="btn l" href="mailto:team.glow.studio@gmail.com">Envoyer un e-mail</a></div></section>
+</main></div>
+<script>var ETAPES=[["acompte", "Acompte", "Virement bancaire", "Le point de départ de votre projet."], ["onboarding", "Appel d'onboarding", "Visioconférence", "On met en place vos accès et on cadre le projet ensemble."], ["questionnaire", "Questionnaire de lancement", "Questionnaire en ligne", "Vos réponses nourrissent vos publicités."], ["scripts", "Rédaction des scripts publicitaires", "Glow Studio", "Nous écrivons les scripts de vos publicités."], ["tournage", "Tournages et montages des publicités", "Vidéo", "Vos publicités prennent vie."], ["technique", "Mise en place technique", "Meta Business Manager", "Compte publicitaire, page et suivi."], ["appel_lancement", "Appel de lancement", "Visioconférence", "On valide tout ensemble avant de diffuser."], ["lancement", "Lancement et suivi régulier", "Meta", "Diffusion des publicités et optimisation continue."]];var STATUTS={"fait": "Terminé", "cours": "En cours", "attente": "À venir"};var LOGO="<svg class=\"g\" viewBox=\"156 204 712 616\" aria-hidden=\"true\"><path fill=\"#fff\" d=\"M334 204H690L779 358H423L334 512L423 666H245L156 512ZM512 512H868L690 820H512L601 666Z\"/></svg>";var WA="https://wa.me/33752087525";var SUPA="https://zwaipemeyefkxigohyof.supabase.co";var CLE="sb_publishable_BA9ZVTPRd5fIUZUxFgQesw_LR3JoX9r";
+var $=function(i){return document.getElementById(i)};
+function h(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function u(x){return /^(https:\/\/|\/)/.test(x)?h(x):'#'}
+function aller(){var p=location.hash.slice(1);if(!$(p)||!$(p).classList.contains('page'))p='accueil';
+document.querySelectorAll('.page').forEach(function(s){s.classList.toggle('on',s.id===p)});
+document.querySelectorAll('.onglets a').forEach(function(a){a.classList.toggle('on',a.hash==='#'+p)});scrollTo(0,0)}
+function afficher(c){
+var st=c.etapes||{},faites=0,courante='';
+var etapes=ETAPES.map(function(e,i){var s=STATUTS[st[e[0]]]?st[e[0]]:'attente';if(s==='fait')faites++;if(s==='cours'&&!courante)courante=e[1];
+var q=e[0]==='questionnaire'&&c.questionnaire_url&&s!=='fait'?'<p style="margin-top:12px"><a class="btn" target="_blank" href="'+u(c.questionnaire_url)+'">Remplir le questionnaire</a></p>':'';
+return '<li class="'+s+'"><span class="pt">'+(s==='fait'?'✓':i+1)+'</span><div class="bloc et"><h3>'+h(e[1])+'</h3><p>'+h(e[3])+'</p><div class="tags"><span class="s">'+STATUTS[s]+'</span><span>'+h(e[2])+'</span></div>'+q+'</div></li>'}).join('');
+var liv=(c.livrables||[]).map(function(l){return '<article class="carte">'+(l.image?'<img alt="" src="'+u(l.image)+'">':'<div class="visuel">'+LOGO+'</div>')+'<div><h3>'+h(l.titre)+'</h3><p>'+h(l.detail)+'</p>'+(l.url?'<a class="btn" target="_blank" href="'+u(l.url)+'">'+h(l.bouton)+'</a>':'<span class="bientot">À venir</span>')+'</div></article>'}).join('');
+var v=c.videos||[];
+$('nom').textContent=c.entreprise;$('bonjour').textContent='Bienvenue '+c.contact+'. Suivez votre projet en temps réel.';
+$('courante').textContent=courante||'Prochaine étape à venir';$('barre').style.width=Math.max(100*faites/ETAPES.length,4)+'%';
+$('compte').textContent=faites+' / '+ETAPES.length+' étapes terminées';
+$('etapes').innerHTML=etapes;$('liv').innerHTML=liv;
+if(v.length)$('videos').innerHTML='<div class="grille">'+v.map(function(x){return '<article class="carte"><div><h3>'+h(x.titre)+'</h3><a class="btn" target="_blank" href="'+u(x.url)+'">Regarder</a></div></article>'}).join('')+'</div>';
+document.title='Espace client '+c.entreprise+' | Glow Studio';
+$('attente').hidden=true;$('appli').hidden=false;aller()}
+function souci(msg,retenter){$('attente').innerHTML='<p>'+msg+'</p>'+(retenter?'<button class="btn" onclick="location.reload()">Réessayer</button>':'')+'<a class="btn wa" href="'+WA+'">Nous écrire sur WhatsApp</a>'}
+var code=location.pathname.replace(/^\/|\/(index\.html)?$/g,'');
+if(code==='404.html')code=new URLSearchParams(location.search).get('c')||'';
+var cle='espace:'+code,garde=null;try{garde=JSON.parse(localStorage.getItem(cle))}catch(e){}
+if(garde)afficher(garde);
+addEventListener('hashchange',aller);
+fetch(SUPA+'/rest/v1/rpc/espace_client',{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})})
+.then(function(r){if(!r.ok)throw 0;return r.json()})
+.then(function(d){if(!d){try{localStorage.removeItem(cle)}catch(e){}$('appli').hidden=true;$('attente').hidden=false;souci('Cet espace est introuvable. Vérifiez votre lien.');return}
+try{localStorage.setItem(cle,JSON.stringify(d))}catch(e){}afficher(d)})
+.catch(function(){if(!garde)souci('Connexion impossible pour le moment.',true)});
+</script>
+</body></html>
